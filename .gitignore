@@ -6,3 +6,6 @@ __pycache__/
 # dataset is large (66 MB) - recreate with: python -m src.download_data
 data/*.csv
 data/*.tar.gz
+
+# local user database (accounts + history)
+data/*.db

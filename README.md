@@ -84,6 +84,9 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
+Open http://localhost:8501, then sign in with the demo account **`demo` / `demo123`** or create your own
+account on the login page.
+
 To retrain the models from scratch:
 
 ```bash
@@ -92,7 +95,7 @@ python -m src.train                # preprocess, train and evaluate (~30 seconds
 ```
 
 A sample file, [`sample_data/movie_reviews_sample.csv`](sample_data/movie_reviews_sample.csv),
-contains 50 test-set reviews with their true labels. Upload it in the **Batch analysis** tab.
+contains 50 test-set reviews with their true labels. Upload it on the **Batch analysis** page, or switch on *Use sample file*.
 
 You can also predict from the command line:
 
@@ -108,14 +111,16 @@ python -m pytest
 ```
 
 ### Web app features (CineSense)
-- **Clean, light design:** warm off-white theme, serif headings, subtle fade-in animations
-- **Analyse a review:** prediction with an animated confidence counter and a positive/negative meter
+- **Login and sign-up:** each user has their own account. Accounts are stored in a local SQLite database, with passwords salted and hashed (PBKDF2-SHA256)
+- **Dashboard:** a personal overview with stat cards, positive/negative split, recent activity and analyses over the last 14 days
+- **Analyse a review:** prediction with an animated confidence counter and a positive/negative meter. Every result is saved to your history
 - **Which words mattered:** every word in the review is shaded by how much it pushed the decision, plus a chart of the strongest signals
-- **Random IMDB review:** load a real review from the dataset and see if the model matches its true label
-- **How it works:** the review shown passing through each preprocessing step (tokens, removed stop-words, lemmas)
-- **Switch models:** compare Logistic Regression, Naive Bayes and Linear SVM from the sidebar, with a history of recent analyses
-- **Batch analysis:** upload a CSV, see a summary and confidence distribution, download the predictions
+- **Batch analysis:** upload a CSV (or use the sample file), see a summary and confidence distribution, download the predictions or save them to your history
+- **History:** search, filter by sentiment or model, export to CSV, or clear
+- **How it works:** the full pipeline, and each preprocessing step applied live to a review (tokens, removed stop-words, lemmas)
 - **Model performance:** comparison table and chart, confusion matrices and the most influential words
+- **Account:** edit your name and change your password
+- **Design:** light theme with gradient banners, animated cards, a travelling highlight through the pipeline steps, and motion that switches off for users who prefer reduced motion
 
 ---
 
@@ -123,19 +128,23 @@ python -m pytest
 
 ```
 sentiment-analysis-nlp/
-├── app.py                  # Streamlit web app (CineSense)
-├── assets/style.css        # custom UI theme and animations
-├── .streamlit/config.toml  # dark theme settings
+├── app.py                  # Streamlit entry point: login gate, sidebar, page navigation
+├── views/                  # one module per page (login, dashboard, analyze, batch, history, ...)
+├── assets/style.css        # light UI theme and animations
+├── assets/logo.svg
+├── .streamlit/config.toml  # light theme settings
 ├── requirements.txt
 ├── src/
 │   ├── config.py           # paths and settings
 │   ├── download_data.py    # fetch IMDB dataset → CSV
 │   ├── preprocess.py       # text cleaning pipeline
 │   ├── train.py            # TF-IDF + training + evaluation + plots
-│   └── predict.py          # load model and predict (CLI + used by the app)
+│   ├── predict.py          # load model and predict (CLI + used by the app)
+│   ├── auth.py             # user accounts + saved history (SQLite, hashed passwords)
+│   └── ui.py               # shared theme, charts and HTML helpers for the app
 ├── tests/                  # pytest unit tests
 ├── sample_data/            # 50 test reviews for the batch demo
-├── data/                   # dataset (git-ignored, created by download_data)
+├── data/                   # dataset + app.db user database (both git-ignored)
 ├── models/                 # trained TF-IDF vectorizer and classifiers (.joblib)
 └── reports/                # metrics.json, comparison CSV, plots, classification reports
 ```

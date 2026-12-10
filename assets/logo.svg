@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="40" viewBox="0 0 200 40">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f39a6b"/>
+      <stop offset="1" stop-color="#e0673f"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="5" width="30" height="30" rx="9" fill="url(#g)"/>
+  <polyline points="9 25 15 18 19 22 26 13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="42" y="28" font-family="Georgia, 'Times New Roman', serif" font-size="22" fill="#1d1c1a">CineSense</text>
+</svg>
